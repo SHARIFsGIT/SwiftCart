@@ -1,0 +1,126 @@
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Product card hover */
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Product image fixed height */
+.product-image {
+    height: 180px;
+    object-fit: contain;
+}
+
+@media (min-width: 640px) {
+    .product-image {
+        height: 200px;
+    }
+}
+
+/* Category button active state */
+.category-btn.active {
+    background-color: #22c55e;
+    color: white;
+    border-color: #22c55e;
+}
+
+/* Cart sidebar */
+.cart-sidebar {
+    transition: transform 0.3s ease;
+    width: 100%;
+    max-width: 320px;
+}
+
+.cart-sidebar.open {
+    transform: translateX(0);
+}
+
+/* Quantity button */
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 25%;
+    border: 2px solid gray;
+    background: transparent;
+    color: gray;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.qty-btn:hover {
+    background-color: #22c55e;
+    color: black;
+    border-color: gray;
+}
+
+/* Mobile Menu */
+#mobile-menu-toggle {
+    display: none;
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 280px;
+    background: #1f2937;
+    z-index: 100;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: none;
+}
+
+.mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#mobile-menu-toggle:checked ~ .mobile-menu {
+    transform: translateX(0);
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.2);
+}
+
+#mobile-menu-toggle:checked ~ .mobile-menu-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Mobile menu links */
+.mobile-menu li a {
+    color: #f3f4f6 !important;
+}
+
+.mobile-menu li a:hover {
+    color: #22c55e !important;
+    background-color: rgba(34, 197, 94, 0.1) !important;
+}
+
+.mobile-menu label {
+    color: #f3f4f6 !important;
+}
+
+/* Hero section mobile adjustments */
+@media (max-width: 640px) {
+    .hero h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+    }
+}
